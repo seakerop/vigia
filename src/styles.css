@@ -247,6 +247,8 @@ input:focus, select:focus { border-color: var(--accent); }
 .empty-mark { font-size: 38px; color: var(--accent); opacity: 0.8; margin-bottom: 14px; }
 .empty-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
 .empty-text { color: var(--ink-2); font-size: 14px; line-height: 1.55; margin: 0 0 18px; }
+.empty .btn-ghost { display: block; margin: 12px auto 0; }
+.empty-note { font-size: 12.5px; margin: 8px 0 0; }
 
 /* ---------- puerta de entrada ---------- */
 .gate {

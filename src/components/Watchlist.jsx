@@ -51,8 +51,9 @@ function AssetCard({ asset, onOpen }) {
 }
 
 export default function Watchlist({ onOpenAsset }) {
-  const { config, cronState, kv, mode, lastUpdated } = useVigia();
+  const { config, cronState, kv, mode, lastUpdated, loadExample } = useVigia();
   const [adding, setAdding] = useState(false);
+  const [loadingExample, setLoadingExample] = useState(false);
 
   return (
     <>
@@ -64,6 +65,21 @@ export default function Watchlist({ onOpenAsset }) {
           <button className="btn btn-primary" onClick={() => setAdding(true)}>
             Añadir activo
           </button>
+          {mode === 'local' && (
+            <>
+              <button
+                className="btn btn-ghost"
+                disabled={loadingExample}
+                onClick={() => {
+                  setLoadingExample(true);
+                  loadExample().finally(() => setLoadingExample(false));
+                }}
+              >
+                {loadingExample ? 'Cargando…' : 'Probar con una lista de ejemplo'}
+              </button>
+              <p className="empty-text empty-note">S&amp;P 500, Nasdaq 100 y Bitcoin con cuatro reglas. Se pueden borrar cuando quieras.</p>
+            </>
+          )}
         </div>
       ) : (
         <>

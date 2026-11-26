@@ -10,6 +10,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { apiGetAll, apiSaveConfig, apiTestTelegram, getToken, saveToken } from './api.js';
 import { exportBackup, getMode, importBackup, localRead, localWrite, setMode } from './local.js';
+import { exampleConfig } from './example.js';
 import { fetchCandles, fetchHistory, closesOf } from '../core/market.js';
 import { evaluateAll } from '../core/evaluate.js';
 import { backtestRule, contextSentence } from '../core/history.js';
@@ -187,6 +188,8 @@ export function VigiaProvider({ children }) {
     [saveConfig]
   );
   const removeRule = useCallback((ruleId) => saveConfig({ ...configRef.current, rules: configRef.current.rules.filter((r) => r.id !== ruleId) }), [saveConfig]);
+  // Solo en modo local: en el de servidor la lista es la del cron y no se toca sin querer.
+  const loadExample = useCallback(() => (local ? saveConfig(exampleConfig()) : Promise.resolve()), [local, saveConfig]);
 
   const applyToken = useCallback(
     (t) => {
@@ -248,11 +251,12 @@ export function VigiaProvider({ children }) {
       addRule,
       updateRule,
       removeRule,
+      loadExample,
       applyToken,
       loadHistory,
       testTelegram: apiTestTelegram,
     }),
-    [mode, loading, refreshing, apiError, needsToken, data, market, marketErrors, lastUpdated, newAlerts, notifPermission, enableNotifications, doImport, switchMode, reload, addAsset, removeAsset, addRule, updateRule, removeRule, applyToken, loadHistory]
+    [mode, loading, refreshing, apiError, needsToken, data, market, marketErrors, lastUpdated, newAlerts, notifPermission, enableNotifications, doImport, switchMode, reload, addAsset, removeAsset, addRule, updateRule, removeRule, loadExample, applyToken, loadHistory]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
